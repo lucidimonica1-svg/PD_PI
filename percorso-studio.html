@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percorso di studio: proporzionalità</title>
+<style>
+:root{--ink:#172033;--muted:#596579;--blue:#2457c5;--pale:#eef4ff;--line:#d8dfeb;--bg:#f7f9fc;--green:#16794b;--orange:#a45a08}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.15;margin:.2rem 0 .7rem}
+h2{font-size:1.25rem;margin:1.6rem 0 .55rem}
+p{margin:.45rem 0 .8rem}
+.lead{color:var(--muted);font-size:1.05rem}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 3px 14px #1720330a}
+.note{background:var(--pale);border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}
+.control{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:12px}
+label{display:flex;justify-content:space-between;gap:12px;font-weight:650;margin-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:750}
+button{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:10px;font:inherit;cursor:pointer}
+button:hover{background:var(--pale)}
+button:focus-visible,input:focus-visible{outline:3px solid #91b5ff;outline-offset:2px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+.graph-wrap{background:white;border:1px solid var(--line);border-radius:12px;padding:8px;overflow:hidden}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.92rem;margin-top:8px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:var(--blue)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:12px 0}
+.metric{background:#f8faff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.metric small{display:block;color:var(--muted)}
+.metric strong{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.math{font-family:Georgia,serif;font-size:1.12rem}
+footer{color:var(--muted);font-size:.88rem;margin-top:24px}
+@media(max-width:560px){main{padding:17px 12px 34px}.card{padding:13px}}
+</style>
+</head>
+<body><main>
+
+<header>
+<h1>Studiare le relazioni tra grandezze fisiche</h1>
+<p class="lead">Un percorso guidato per riconoscere proporzionalità diretta e inversa, costruire tabelle, trovare la costante K e disegnare i grafici.</p>
+</header>
+<section class="card">
+<h2>Il metodo in 7 passaggi</h2>
+<ol>
+<li><strong>Scrivi la formula fisica.</strong> Individua le tre grandezze e le unità di misura.</li>
+<li><strong>Fissa una grandezza.</strong> Assegna un valore che non cambia durante l'esercizio.</li>
+<li><strong>Scegli x e y.</strong> x è la variabile indipendente; y è quella dipendente.</li>
+<li><strong>Ricava la formula di y.</strong> Isola y e sostituisci la grandezza fissa.</li>
+<li><strong>Costruisci la tabella.</strong> Scegli valori di x e calcola i corrispondenti valori di y.</li>
+<li><strong>Verifica la costante.</strong> Controlla se è costante y/x oppure x·y.</li>
+<li><strong>Scrivi la legge e disegna il grafico.</strong> Diretta: retta per l'origine. Inversa: ramo di iperbole nel primo quadrante, se le grandezze sono positive.</li>
+</ol>
+<div class="note"><strong>Attenzione:</strong> non basta che due grandezze aumentino o diminuiscano insieme. La proporzionalità si riconosce verificando che il rapporto o il prodotto resti costante.</div>
+</section>
+<section class="card">
+<h2>Le due leggi matematiche</h2>
+<h3>Proporzionalità diretta</h3>
+<p>Il rapporto tra y e x è costante: <span class="math">K = y/x</span>. Quindi <span class="math">y = kx</span>. Il grafico è una retta che passa per l'origine. La costante k determina la pendenza.</p>
+<p><a href="proporzionalita-diretta.html">Apri l'esplorazione interattiva della proporzionalità diretta</a></p>
+<h3>Proporzionalità inversa</h3>
+<p>Il prodotto tra x e y è costante: <span class="math">K = x·y</span>. Quindi <span class="math">y = K/x</span>. Nel primo quadrante il grafico è un ramo di iperbole. Tutti i rettangoli con vertice (x;y) e lati sugli assi hanno area K.</p>
+<p><a href="proporzionalita-inversa.html">Apri l'esplorazione interattiva della proporzionalità inversa</a></p>
+</section>
+<section class="card">
+<h2>Esempi di leggi fisiche</h2>
+<table style="border-collapse:collapse;width:100%">
+<thead><tr><th style="text-align:left;border:1px solid #d8dfeb;padding:8px">Legge</th><th style="text-align:left;border:1px solid #d8dfeb;padding:8px">Se fissa la prima grandezza</th><th style="text-align:left;border:1px solid #d8dfeb;padding:8px">Relazione tra le altre due</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8dfeb;padding:8px">s = v · t</td><td style="border:1px solid #d8dfeb;padding:8px">s</td><td style="border:1px solid #d8dfeb;padding:8px">v e t: inversa</td></tr>
+<tr><td style="border:1px solid #d8dfeb;padding:8px">s = v · t</td><td style="border:1px solid #d8dfeb;padding:8px">v oppure t</td><td style="border:1px solid #d8dfeb;padding:8px">diretta</td></tr>
+<tr><td style="border:1px solid #d8dfeb;padding:8px">F = m · a</td><td style="border:1px solid #d8dfeb;padding:8px">F</td><td style="border:1px solid #d8dfeb;padding:8px">m e a: inversa</td></tr>
+<tr><td style="border:1px solid #d8dfeb;padding:8px">F = m · a</td><td style="border:1px solid #d8dfeb;padding:8px">m oppure a</td><td style="border:1px solid #d8dfeb;padding:8px">diretta</td></tr>
+<tr><td style="border:1px solid #d8dfeb;padding:8px">L = F · s</td><td style="border:1px solid #d8dfeb;padding:8px">L</td><td style="border:1px solid #d8dfeb;padding:8px">F e s: inversa</td></tr>
+<tr><td style="border:1px solid #d8dfeb;padding:8px">m = ρ · V</td><td style="border:1px solid #d8dfeb;padding:8px">m</td><td style="border:1px solid #d8dfeb;padding:8px">ρ e V: inversa</td></tr>
+</tbody></table>
+<p style="font-size:.92rem;color:#596579">Le relazioni sono valide mantenendo fisse le altre condizioni previste dal modello fisico. Per esempio, nel lavoro L = F·s si considera la forza parallela allo spostamento.</p>
+</section>
+<section class="card">
+<h2>Schema per completare un esercizio</h2>
+<p><strong>Formula fisica:</strong> ______________________________</p>
+<p><strong>Grandezza fissa e valore:</strong> ______________________________</p>
+<p><strong>x (unità di misura):</strong> ______________________________</p>
+<p><strong>y (unità di misura):</strong> ______________________________</p>
+<p><strong>Formula ricavata per y:</strong> ______________________________</p>
+<p><strong>Valori scelti per x:</strong> ______________________________</p>
+<p><strong>Valori corrispondenti di y:</strong> ______________________________</p>
+<p><strong>Verifica:</strong> y/x = ________ oppure x·y = ________</p>
+<p><strong>Tipo di proporzionalità:</strong> ______________________________</p>
+<p><strong>Legge matematica:</strong> ______________________________</p>
+<p><strong>Grafico:</strong> ______________________________</p>
+</section>
+<footer>Materiale didattico per la scuola secondaria di primo grado. Le rappresentazioni sono modelli matematici ideali; scegliere sempre unità di misura coerenti con il problema fisico.</footer>
+</main></body></html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proporzionalità diretta</title>
+<style>
+:root{--ink:#172033;--muted:#596579;--blue:#2457c5;--pale:#eef4ff;--line:#d8dfeb;--bg:#f7f9fc;--green:#16794b;--orange:#a45a08}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.15;margin:.2rem 0 .7rem}
+h2{font-size:1.25rem;margin:1.6rem 0 .55rem}
+p{margin:.45rem 0 .8rem}
+.lead{color:var(--muted);font-size:1.05rem}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 3px 14px #1720330a}
+.note{background:var(--pale);border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}
+.control{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:12px}
+label{display:flex;justify-content:space-between;gap:12px;font-weight:650;margin-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:750}
+button{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:10px;font:inherit;cursor:pointer}
+button:hover{background:var(--pale)}
+button:focus-visible,input:focus-visible{outline:3px solid #91b5ff;outline-offset:2px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+.graph-wrap{background:white;border:1px solid var(--line);border-radius:12px;padding:8px;overflow:hidden}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.92rem;margin-top:8px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:var(--blue)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:12px 0}
+.metric{background:#f8faff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.metric small{display:block;color:var(--muted)}
+.metric strong{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.math{font-family:Georgia,serif;font-size:1.12rem}
+footer{color:var(--muted);font-size:.88rem;margin-top:24px}
+@media(max-width:560px){main{padding:17px 12px 34px}.card{padding:13px}}
+</style>
+</head>
+<body><main>
+
+<header>
+<h1>Proporzionalità diretta: la retta e la pendenza</h1>
+<p class="lead">Esplora la legge <span class="math">y = kx</span>. Modifica <strong>k</strong> e osserva come cambia la pendenza della retta. Poi modifica l'intercetta per capire perché una retta che non passa per l'origine non rappresenta una proporzionalità diretta.</p>
+</header>
+<section class="card">
+<h2>1. Cambia la costante k</h2>
+<p>La costante <strong>k</strong> è il rapporto costante <span class="math">y/x</span>. Nel grafico è la pendenza della retta: più k è grande, più la retta sale rapidamente.</p>
+<div class="controls">
+ <div class="control"><label for="k">Costante k <output id="kOut">2,0</output></label><input id="k" type="range" min="0.5" max="4" step="0.1" value="2"></div>
+ <div class="control"><label for="b">Intercetta b <output id="bOut">0,0</output></label><input id="b" type="range" min="-4" max="4" step="0.5" value="0"></div>
+</div>
+<div class="metrics">
+ <div class="metric"><small>Legge visualizzata</small><strong id="equation">y = 2,0x</strong></div>
+ <div class="metric"><small>Valore di y quando x = 0</small><strong id="originValue">0,0</strong></div>
+ <div class="metric"><small>È proporzionalità diretta?</small><strong id="verdict">Sì</strong></div>
+</div>
+<div class="graph-wrap">
+<svg id="plot" viewBox="0 0 720 470" role="img" aria-label="Grafico cartesiano della retta y uguale k x più b">
+ <defs><clipPath id="clip"><rect x="64" y="24" width="620" height="390"/></clipPath></defs>
+ <g id="grid"></g><g id="axes"></g>
+ <g clip-path="url(#clip)"><path id="line" fill="none" stroke="#2457c5" stroke-width="4"/><circle id="origin" r="6" fill="#d97706" stroke="white" stroke-width="2"/></g>
+ <text x="690" y="440" text-anchor="end" font-size="16" fill="#172033">x</text>
+ <text x="48" y="28" text-anchor="middle" font-size="16" fill="#172033">y</text>
+</svg>
+</div>
+<div class="legend"><span><i class="dot"></i>Retta y = kx + b</span><span><i class="dot" style="background:#d97706"></i>Intersezione con asse y</span></div>
+<div class="note" id="feedback" aria-live="polite">Con b = 0 la retta passa per l'origine: y/x = k per ogni x diverso da zero.</div>
+</section>
+<section class="card">
+<h2>2. Rifletti e verifica</h2>
+<p>Prova a rispondere prima di leggere il suggerimento.</p>
+<ol>
+<li>Lascia b = 0 e aumenta k. Che cosa succede alla pendenza?</li>
+<li>Imposta b diverso da 0. La retta passa ancora per l'origine?</li>
+<li>Se x = 0, quanto vale y? Può essere una legge della forma y = kx se b è diverso da zero?</li>
+</ol>
+<details><summary><strong>Mostra il ragionamento</strong></summary>
+<p>Per la proporzionalità diretta deve valere <span class="math">y = kx</span>: quando x = 0, anche y deve essere 0. Quindi la retta deve passare per l'origine. Se b è diverso da 0, la legge è <span class="math">y = kx + b</span> e non è una proporzionalità diretta, anche se il grafico è una retta.</p>
+</details>
+</section>
+<section class="card">
+<h2>3. Collega il grafico alla tabella</h2>
+<p>Con b = 0, il rapporto y/x rimane uguale a k. Se scegli k = 2, per esempio, ogni valore di y è il doppio del corrispondente valore di x.</p>
+<table style="border-collapse:collapse;width:100%;max-width:420px">
+<thead><tr><th style="border:1px solid #d8dfeb;padding:8px">x</th><th style="border:1px solid #d8dfeb;padding:8px">y = 2x</th><th style="border:1px solid #d8dfeb;padding:8px">y/x</th></tr></thead>
+<tbody><tr><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">1</td><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">2</td><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">2</td></tr><tr><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">2</td><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">4</td><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">2</td></tr><tr><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">3</td><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">6</td><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">2</td></tr></tbody>
+</table>
+</section>
+<script>
+(() => {
+ const $=id=>document.getElementById(id), k=$('k'), b=$('b');
+ const NS='http://www.w3.org/2000/svg', left=64, top=24, width=620, height=390, xmin=-5,xmax=5,ymin=-5,ymax=5;
+ const X=x=>left+(x-xmin)/(xmax-xmin)*width, Y=y=>top+(ymax-y)/(ymax-ymin)*height;
+ const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([a,v])=>e.setAttribute(a,v));parent.appendChild(e);return e};
+ const grid=$('grid'),axes=$('axes');
+ for(let i=-5;i<=5;i++){
+   el('line',{x1:X(i),y1:top,x2:X(i),y2:top+height,stroke:'#e5eaf2','stroke-width':1},grid);
+   el('line',{x1:left,y1:Y(i),x2:left+width,y2:Y(i),stroke:'#e5eaf2','stroke-width':1},grid);
+   if(i!==0){el('text',{x:X(i),y:Y(0)+19,'text-anchor':'middle','font-size':12,fill:'#596579'},axes).textContent=i;
+   el('text',{x:left-12,y:Y(i)+4,'text-anchor':'end','font-size':12,fill:'#596579'},axes).textContent=i;}
+ }
+ el('line',{x1:X(0),y1:top,x2:X(0),y2:top+height,stroke:'#172033','stroke-width':2},axes);
+ el('line',{x1:left,y1:Y(0),x2:left+width,y2:Y(0),stroke:'#172033','stroke-width':2},axes);
+ function fmt(n){return n.toFixed(1).replace('.',',')}
+ function update(){
+  const kv=+k.value,bv=+b.value;
+  $('kOut').textContent=fmt(kv);$('bOut').textContent=fmt(bv);
+  $('equation').textContent=`y = ${fmt(kv)}x ${bv<0?'−':'+'} ${fmt(Math.abs(bv))}`;
+  $('originValue').textContent=fmt(bv);
+  const direct=Math.abs(bv)<1e-9;
+  $('verdict').textContent=direct?'Sì':'No';
+  $('verdict').style.color=direct?'#16794b':'#a45a08';
+  $('line').setAttribute('d',`M ${X(xmin)} ${Y(kv*xmin+bv)} L ${X(xmax)} ${Y(kv*xmax+bv)}`);
+  $('origin').setAttribute('cx',X(0));$('origin').setAttribute('cy',Y(bv));
+  $('feedback').textContent=direct
+   ? `b = 0: la retta passa per l'origine e il rapporto y/x è costante e vale k = ${fmt(kv)} (per x ≠ 0).`
+   : `b = ${fmt(bv)}: la retta non passa per l'origine. Quando x = 0, y = ${fmt(bv)}; quindi non è una proporzionalità diretta.`;
+ }
+ k.addEventListener('input',update);b.addEventListener('input',update);update();
+})();
+</script>
+<footer>Materiale didattico per la scuola secondaria di primo grado. Le rappresentazioni sono modelli matematici ideali; scegliere sempre unità di misura coerenti con il problema fisico.</footer>
+</main></body></html>

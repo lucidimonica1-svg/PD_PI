@@ -1,0 +1,38 @@
+PERCORSO DI STUDIO – PROPORZIONALITÀ DIRETTA E INVERSA
+=======================================================
+
+Contenuto:
+- percorso-studio.html: pagina introduttiva con procedura guidata, esempi e collegamenti.
+- proporzionalita-diretta.html: grafico interattivo y = kx + b; cursore per k e per b.
+  Serve a mostrare che la proporzionalità diretta richiede b = 0 e quindi il passaggio per l'origine.
+- proporzionalita-inversa.html: ramo di iperbole nel primo quadrante; punto trascinabile e cursore per x;
+  rettangolo con base x e altezza y; area costante K; opzione per mostrare altri rettangoli equivalenti.
+
+COME PUBBLICARE E INCORPORARE IN GOOGLE SITES
+---------------------------------------------
+Metodo consigliato:
+1. Carica i tre file su un servizio che pubblichi pagine HTML statiche (ad esempio GitHub Pages).
+2. Ottieni l'indirizzo pubblico HTTPS di ciascuna pagina.
+3. In Google Sites apri Inserisci > Incorpora > URL.
+4. Incolla l'URL della pagina che vuoi incorporare e conferma.
+5. Ridimensiona il riquadro di incorporamento. Per le pagine con grafici è consigliata un'altezza ampia.
+
+Puoi incorporare le tre pagine in pagine diverse del sito. I file sono autonomi: non richiedono librerie esterne né connessioni a servizi di grafici.
+
+Se il tuo ambiente Google Sites accetta l'inserimento di codice:
+- Inserisci > Incorpora > Codice da incorporare
+- Puoi usare un iframe con l'URL pubblico della pagina, ad esempio:
+
+<iframe src="https://TUO-DOMINIO/proporzionalita-diretta.html"
+        width="100%" height="760"
+        style="border:0" loading="lazy"
+        title="Esplorazione della proporzionalità diretta"></iframe>
+
+Sostituisci TUO-DOMINIO con il dominio HTTPS in cui hai pubblicato il file.
+Non usare un percorso locale del computer: Google Sites deve poter raggiungere la pagina via internet.
+
+NOTA TECNICA
+-------------
+I grafici sono disegnati in SVG e aggiornati con JavaScript nativo. Il punto dell'iperbole
+può essere spostato con il cursore oppure trascinato direttamente sul grafico.
+La pagina inversa mostra solo il primo quadrante, coerentemente con grandezze positive.

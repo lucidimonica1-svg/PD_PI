@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proporzionalità inversa</title>
+<style>
+:root{--ink:#172033;--muted:#596579;--blue:#2457c5;--pale:#eef4ff;--line:#d8dfeb;--bg:#f7f9fc;--green:#16794b;--orange:#a45a08}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.15;margin:.2rem 0 .7rem}
+h2{font-size:1.25rem;margin:1.6rem 0 .55rem}
+p{margin:.45rem 0 .8rem}
+.lead{color:var(--muted);font-size:1.05rem}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 3px 14px #1720330a}
+.note{background:var(--pale);border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}
+.control{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:12px}
+label{display:flex;justify-content:space-between;gap:12px;font-weight:650;margin-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:750}
+button{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:10px;font:inherit;cursor:pointer}
+button:hover{background:var(--pale)}
+button:focus-visible,input:focus-visible{outline:3px solid #91b5ff;outline-offset:2px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+.graph-wrap{background:white;border:1px solid var(--line);border-radius:12px;padding:8px;overflow:hidden}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.92rem;margin-top:8px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:var(--blue)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:12px 0}
+.metric{background:#f8faff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.metric small{display:block;color:var(--muted)}
+.metric strong{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.math{font-family:Georgia,serif;font-size:1.12rem}
+footer{color:var(--muted);font-size:.88rem;margin-top:24px}
+@media(max-width:560px){main{padding:17px 12px 34px}.card{padding:13px}}
+</style>
+</head>
+<body><main>
+
+<header>
+<h1>Proporzionalità inversa: l'iperbole e i rettangoli equivalenti</h1>
+<p class="lead">Esplora la legge <span class="math">y = K/x</span> nel primo quadrante. Sposta il punto lungo l'iperbole: la base x e l'altezza y cambiano, ma l'area del rettangolo resta sempre uguale a K.</p>
+</header>
+<section class="card">
+<h2>1. Scegli la costante e muovi il punto</h2>
+<div class="controls">
+ <div class="control"><label for="K">Costante K <output id="KOut">12</output></label><input id="K" type="range" min="4" max="24" step="1" value="12"></div>
+ <div class="control"><label for="x">Ascissa x <output id="xOut">3,0</output></label><input id="x" type="range" min="0.5" max="8" step="0.1" value="3"></div>
+</div>
+<div class="metrics">
+ <div class="metric"><small>Base del rettangolo</small><strong id="base">3,0</strong></div>
+ <div class="metric"><small>Altezza del rettangolo</small><strong id="height">4,0</strong></div>
+ <div class="metric"><small>Area x · y</small><strong id="area">12,0</strong></div>
+</div>
+<div class="graph-wrap">
+<svg id="plot" viewBox="0 0 720 500" role="img" aria-label="Iperbole nel primo quadrante con punto mobile e rettangolo di area costante">
+ <defs><clipPath id="clip"><rect x="70" y="24" width="620" height="410"/></clipPath></defs>
+ <g id="grid"></g><g id="axes"></g>
+ <g clip-path="url(#clip)">
+  <path id="curve" fill="none" stroke="#2457c5" stroke-width="4"/>
+  <g id="rectangles"></g>
+  <rect id="currentRect" fill="#8db5ff" fill-opacity=".28" stroke="#2457c5" stroke-width="2"/>
+  <line id="guideX" stroke="#2457c5" stroke-dasharray="5 5"/>
+  <line id="guideY" stroke="#2457c5" stroke-dasharray="5 5"/>
+  <circle id="point" r="8" fill="#d97706" stroke="white" stroke-width="2" style="cursor:grab"/>
+ </g>
+ <text x="690" y="465" text-anchor="end" font-size="16" fill="#172033">x</text>
+ <text x="48" y="28" text-anchor="middle" font-size="16" fill="#172033">y</text>
+</svg>
+</div>
+<div class="legend"><span><i class="dot"></i>Ramo di iperbole y = K/x</span><span><i class="dot" style="background:#8db5ff"></i>Rettangolo di area K</span><span><i class="dot" style="background:#d97706"></i>Punto mobile (x; y)</span></div>
+<div class="actions"><button id="trail">Mostra altri rettangoli equivalenti</button><button id="reset">Ripristina</button></div>
+<p class="note" id="feedback" aria-live="polite">Il punto si trova sull'iperbole: per ogni sua posizione, base × altezza = K.</p>
+</section>
+<section class="card">
+<h2>2. Che cosa rimane invariato?</h2>
+<p>Quando il punto si sposta verso destra, x aumenta e y diminuisce. Il rettangolo diventa più largo e più basso, ma la sua area non cambia.</p>
+<div class="math">x · y = K &nbsp; quindi &nbsp; y = K/x</div>
+<details><summary><strong>Domande per riflettere</strong></summary>
+<ol>
+<li>Se raddoppi x, che cosa succede a y?</li>
+<li>Perché tutti i rettangoli hanno la stessa area?</li>
+<li>Che cosa succede all'altezza quando la base diventa tre volte più grande?</li>
+</ol>
+<p>Risposte attese: y si dimezza; il prodotto x · y rimane uguale a K; y diventa un terzo.</p>
+</details>
+</section>
+<section class="card">
+<h2>3. Verifica con alcuni valori</h2>
+<table style="border-collapse:collapse;width:100%;max-width:520px">
+<thead><tr><th style="border:1px solid #d8dfeb;padding:8px">x (base)</th><th style="border:1px solid #d8dfeb;padding:8px">y = K/x (altezza)</th><th style="border:1px solid #d8dfeb;padding:8px">x · y</th></tr></thead>
+<tbody id="tableBody"></tbody>
+</table>
+<p style="color:#596579;font-size:.92rem">I valori della tabella si aggiornano quando cambi K.</p>
+</section>
+<script>
+(() => {
+ const $=id=>document.getElementById(id),Kslider=$('K'),xslider=$('x');
+ const NS='http://www.w3.org/2000/svg',left=70,top=24,width=620,height=410,xmax=8,ymax=12;
+ const X=x=>left+x/xmax*width, Y=y=>top+(ymax-y)/ymax*height;
+ const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([a,v])=>e.setAttribute(a,v));parent.appendChild(e);return e};
+ const grid=$('grid'),axes=$('axes');
+ for(let i=0;i<=8;i++){
+  el('line',{x1:X(i),y1:top,x2:X(i),y2:top+height,stroke:'#e5eaf2'},grid);
+  if(i>0)el('text',{x:X(i),y:Y(0)+19,'text-anchor':'middle','font-size':12,fill:'#596579'},axes).textContent=i;
+ }
+ for(let i=0;i<=12;i+=2){
+  el('line',{x1:left,y1:Y(i),x2:left+width,y2:Y(i),stroke:'#e5eaf2'},grid);
+  if(i>0)el('text',{x:left-12,y:Y(i)+4,'text-anchor':'end','font-size':12,fill:'#596579'},axes).textContent=i;
+ }
+ el('line',{x1:left,y1:top,x2:left,y2:top+height,stroke:'#172033','stroke-width':2},axes);
+ el('line',{x1:left,y1:Y(0),x2:left+width,y2:Y(0),stroke:'#172033','stroke-width':2},axes);
+ let showTrail=false,dragging=false;
+ function fmt(n){return n.toFixed(1).replace('.',',')}
+ function render(){
+  const K=+Kslider.value;
+  const minVisibleX=Math.max(.5,K/ymax);
+  xslider.min=minVisibleX.toFixed(1);
+  if(+xslider.value<minVisibleX) xslider.value=minVisibleX.toFixed(1);
+  const x=+xslider.value,y=K/x;
+  $('KOut').textContent=K;$('xOut').textContent=fmt(x);
+  $('base').textContent=fmt(x);$('height').textContent=fmt(y);$('area').textContent=fmt(x*y);
+  let d='';
+  for(let xx=Math.max(.35,K/ymax);xx<=xmax;xx+=.035){const yy=K/xx;if(yy<=ymax)d+=(d?' L ':'M ')+X(xx)+' '+Y(yy);}
+  $('curve').setAttribute('d',d);
+  const px=X(x),py=Y(y),zeroY=Y(0),zeroX=X(0);
+  $('point').setAttribute('cx',px);$('point').setAttribute('cy',py);
+  $('currentRect').setAttribute('x',zeroX);$('currentRect').setAttribute('y',py);
+  $('currentRect').setAttribute('width',px-zeroX);$('currentRect').setAttribute('height',zeroY-py);
+  $('guideX').setAttribute('x1',px);$('guideX').setAttribute('x2',px);$('guideX').setAttribute('y1',py);$('guideX').setAttribute('y2',zeroY);
+  $('guideY').setAttribute('x1',zeroX);$('guideY').setAttribute('x2',px);$('guideY').setAttribute('y1',py);$('guideY').setAttribute('y2',py);
+  const group=$('rectangles');group.replaceChildren();
+  if(showTrail){
+   [.75,1,1.5,2,3,4,5,6,7,8].filter(xx=>xx<=xmax && K/xx<=ymax).forEach(xx=>{
+    if(Math.abs(xx-x)>.12)el('rect',{x:zeroX,y:Y(K/xx),width:X(xx)-zeroX,height:zeroY-Y(K/xx),fill:'#8db5ff','fill-opacity':'.10',stroke:'#7398d8','stroke-opacity':'.48','stroke-width':1},group);
+   });
+  }
+  $('feedback').textContent=`K = ${K}. Il rettangolo ha base ${fmt(x)} e altezza ${fmt(y)}: ${fmt(x)} × ${fmt(y)} = ${fmt(x*y)}. L'area resta uguale a K.`;
+  const vals=[1,2,3,4,6,8].filter(xx=>K/xx<=ymax);
+  $('tableBody').innerHTML=vals.map(xx=>`<tr><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">${xx}</td><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">${fmt(K/xx)}</td><td style="border:1px solid #d8dfeb;padding:8px;text-align:center">${K}</td></tr>`).join('');
+ }
+ function pointerToX(evt){
+  const svg=$('plot'),p=svg.createSVGPoint();p.x=evt.clientX;p.y=evt.clientY;
+  const q=p.matrixTransform(svg.getScreenCTM().inverse());
+  xslider.value=Math.max(.5,Math.min(8,((q.x-left)/width*xmax))).toFixed(1);render();
+ }
+ $('point').addEventListener('pointerdown',e=>{dragging=true;$('point').setPointerCapture(e.pointerId);});
+ $('point').addEventListener('pointermove',e=>{if(dragging)pointerToX(e);});
+ $('point').addEventListener('pointerup',()=>dragging=false);
+ $('point').addEventListener('pointercancel',()=>dragging=false);
+ xslider.addEventListener('input',render);Kslider.addEventListener('input',render);
+ $('trail').addEventListener('click',()=>{showTrail=!showTrail;$('trail').textContent=showTrail?'Nascondi gli altri rettangoli':'Mostra altri rettangoli equivalenti';render();});
+ $('reset').addEventListener('click',()=>{Kslider.value=12;xslider.value=3;showTrail=false;$('trail').textContent='Mostra altri rettangoli equivalenti';render();});
+ render();
+})();
+</script>
+<footer>Materiale didattico per la scuola secondaria di primo grado. Le rappresentazioni sono modelli matematici ideali; scegliere sempre unità di misura coerenti con il problema fisico.</footer>
+</main></body></html>
